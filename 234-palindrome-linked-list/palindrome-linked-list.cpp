@@ -2,8 +2,7 @@ class Solution {
 public:
     ListNode* reverse(ListNode* head) {
 
-        if(head == NULL || head->next == NULL)
-            return head;
+        if(head == NULL || head->next == NULL) return head;
 
         ListNode* help = reverse(head->next);
 
@@ -15,8 +14,7 @@ public:
 
     bool isPalindrome(ListNode* head) {
 
-        if(head == NULL || head->next == NULL)
-            return true;
+        if(head == NULL || head->next == NULL) return true;
 
         ListNode* temp1 = head;
         ListNode* temp2 = head;
@@ -36,12 +34,8 @@ public:
 
         ListNode* root = head;
 
-        // Compare
         while(temp2 != NULL) {
-
-            if(temp2->val != root->val)
-                return false;
-
+            if(temp2->val != root->val) return false;
             temp2 = temp2->next;
             root = root->next;
         }
