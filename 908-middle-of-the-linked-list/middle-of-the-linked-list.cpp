@@ -18,11 +18,11 @@ public:
             temp=temp->next;
             count++;
         }
-        int x = count/2 + 1;
+        count = count/2 + 1;
         while(1){
-            if(x == 1) break;
+            if(count == 1) break;
             ans=ans->next;
-            x--;
+            count--;
         }
         return ans;
     }
