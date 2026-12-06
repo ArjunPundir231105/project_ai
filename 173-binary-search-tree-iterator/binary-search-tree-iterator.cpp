@@ -1,23 +1,25 @@
 class BSTIterator {
 public:
-    stack<int> st;
+    stack<TreeNode*> st;
 
     void dfs(TreeNode* root) {
-        if(root == NULL) return;
-
-        dfs(root->right);
-        st.push(root->val);
-        dfs(root->left);
+        while(root) {
+            st.push(root);
+            root = root->left;
+        }
     }
 
     BSTIterator(TreeNode* root) {
-        dfs(root); 
+        dfs(root);
     }
 
     int next() {
-        int x = st.top();
+        TreeNode* node = st.top();
         st.pop();
-        return x;
+
+        dfs(node->right);
+
+        return node->val;
     }
 
     bool hasNext() {
