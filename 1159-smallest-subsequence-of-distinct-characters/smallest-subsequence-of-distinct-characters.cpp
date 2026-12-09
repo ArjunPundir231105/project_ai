@@ -7,7 +7,9 @@ public:
         for(char c:s) freq[c]++;
         for(char c:s){
             freq[c]--;
+
             if(vis[c-'a']) continue;
+
             while(!st.empty() && st.top() > c){
                 if(freq[st.top()]>0){
                     vis[st.top()-'a']=0;
@@ -15,10 +17,10 @@ public:
                 }
                 else break;
             }
-            if(vis[c-'a'] == 0){
+            
                 vis[c-'a']=1;
                 st.push(c);
-            }
+            
             
         }
         string ans;
