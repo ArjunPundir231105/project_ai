@@ -1,94 +1,91 @@
-
 class LRUCache {
-public:
-    class Node {
-    public:
-        int key, val;
-        Node* prev;
-        Node* next;
+    class Node{
+        public:
+          int key;
+          int val;
+          Node* prev;
+          Node* next;
 
-        Node(int k, int v) {
-            key = k;
-            val = v;
-            prev = NULL;
+          Node(int x,int y){
+            key = x;
+            val = y;
             next = NULL;
-        }
+            prev = NULL;
+          }
     };
 
-    unordered_map<int, Node*> mp;
+public:
+    unordered_map<int,Node*>mp;
     Node* head;
     Node* tail;
     int cap;
 
     LRUCache(int capacity) {
         cap = capacity;
-
-        head = new Node(-1, -1);
-        tail = new Node(-1, -1);
-
+        head = new Node(-1,-1);
+        tail = new Node(-1,-1);
         head->next = tail;
         tail->prev = head;
     }
-
-    // Remove node from DLL
-    void deleteNode(Node* node) {
-        Node* before = node->prev;
-        Node* after = node->next;
-
+    
+    void deleteNode(Node* temp){
+        Node* before = temp->prev;
+        Node* after = temp->next;
+         
         before->next = after;
         after->prev = before;
+
     }
 
-    // Insert node just after head
-    void insertFront(Node* node) {
-        Node* temp = head->next;
+    void addFront(Node* temp){
 
-        head->next = node;
-        node->prev = head;
+        Node* a = head->next;
 
-        node->next = temp;
-        temp->prev = node;
+        head->next = temp;
+        a->prev = temp;
+
+        temp->next = a;
+        temp->prev = head;
+
     }
 
     int get(int key) {
-        if(mp.find(key) == mp.end()) {
-            return -1;
-        }
+        if(mp.find(key) == mp.end()) return -1;
+        Node* abc = mp[key];
 
-        Node* node = mp[key];
+        deleteNode(abc);
+        addFront(abc);
 
-        deleteNode(node);
-        insertFront(node);
-
-        return node->val;
+        return abc->val; 
     }
-
+    
     void put(int key, int value) {
 
-        // Key already exists
-        if(mp.find(key) != mp.end()) {
-            Node* node = mp[key];
-
-            node->val = value;
-
-            deleteNode(node);
-            insertFront(node);
+        if(mp.find(key) != mp.end()){
+         Node* today = mp[key];
+         today->val = value;
+         deleteNode(today);
+         addFront(today);
         }
-        else {
-            // Cache full
-            if(mp.size() == cap) {
-                Node* lru = tail->prev;
-
-                mp.erase(lru->key);
-                deleteNode(lru);
-
-                delete lru;
+        else{
+            if(mp.size() == cap){
+                Node* last = tail->prev;
+                int c = last->key;
+                mp.erase(c);
+                deleteNode(last);
+                delete last;
             }
 
-            Node* node = new Node(key, value);
-
-            insertFront(node);
-            mp[key] = node;
+            Node* newone = new Node(key,value);
+            addFront(newone);
+            mp[key] = newone;
         }
     }
 };
+
+/**
+ * Your LRUCache object will be instantiated and called as such:
+ * LRUCache* obj = new LRUCache(capacity);
+ * int param_1 = obj->get(key);
+ * obj->put(key,value);
+ */
